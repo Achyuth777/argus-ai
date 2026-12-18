@@ -60,7 +60,17 @@ mSOL/JitoSOL follow SOL proportionally in demo. No depeg, oracle delay, liquidit
 
 ## Configuration
 
-Copy `.env.example` to `.env.local` and use your own mainnet RPC if connecting a wallet. Never put private keys or seed phrases into configuration. The existing Gemini API is optional and not called by deterministic Guardian.
+No `.env.example` is included. The app runs without an env file. Optionally create `.env.local` in the project root to override the variables below. Never put private keys or seed phrases into configuration.
+
+- `NEXT_PUBLIC_SOLANA_RPC_URL` — optional mainnet Solana RPC URL. `components/AppWalletProvider.tsx` uses it as the wallet `ConnectionProvider` endpoint. When unset, the default is `https://api.mainnet-beta.solana.com`.
+- `GEMINI_API_KEY` — optional server-side key for the retained `POST /api/chat` Gemini endpoint in `app/api/chat/route.ts`. If it is missing, that route returns HTTP 500 with `Missing Gemini API key`. The deterministic V2 Guardian (`guardian` in `components/v2/CommandCenter.tsx`) answers from local portfolio calculations and does not call `/api/chat`.
+- `GEMINI_SYSTEM_PROMPT` — also read in `app/api/chat/route.ts`, defaulting to an empty string. The route does not send that value; the Gemini `system_instruction` is built from `ARGUS_SYSTEM_PROMPT` in `lib/systemPrompt.ts`.
+
+```sh
+# .env.local
+NEXT_PUBLIC_SOLANA_RPC_URL=https://api.mainnet-beta.solana.com
+GEMINI_API_KEY=
+```
 
 ## Verify
 
