@@ -2,6 +2,20 @@
 
 Autonomous risk intelligence for Solana DeFi. An in-place upgrade of [Argus V1](https://github.com/jahanvi-jha/argus), retaining Next.js 16 / React 19, TypeScript, Tailwind 4, Solana wallet adapters, the Gemini endpoint, and the dependency lockfile.
 
+## Screenshots
+
+Landing page:
+
+![Argus V2 landing page](preview/landing.png)
+
+Command center overview (desktop):
+
+![Argus V2 command center overview](preview/overview.png)
+
+Overview on mobile at 390px:
+
+<img src="preview/overview-390.png" alt="Argus V2 overview on mobile (390px)" width="300">
+
 ## Run
 
 ```sh
