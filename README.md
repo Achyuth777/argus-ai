@@ -25,6 +25,20 @@ npm run dev
 
 Open http://localhost:3000 and choose **Explore Demo**. Production: `npm run build && npm start`. Node 22 LTS recommended. Existing dependencies have upstream peer/deprecation warnings; no new production libraries were added.
 
+## Project structure
+
+- `app/page.tsx` — Client home page that dynamically loads V2 `CommandCenter` with SSR disabled.
+- `app/api/chat/route.ts` — Retained Gemini `POST` endpoint; builds `system_instruction` from `ARGUS_SYSTEM_PROMPT` and returns 500 if `GEMINI_API_KEY` is missing.
+- `app/api/kamino/positions/route.ts` — `POST` endpoint that validates a Solana wallet address and returns HTTP 503 because live Kamino indexing is not configured.
+- `components/v2/` — `CommandCenter.tsx` is the V2 UI (overview, positions, simulator, protection, deterministic Guardian); `Primitives.tsx` provides V2 badges, gauges, charts, dialogs, and the protection timeline.
+- `components/` — V1 `PositionCard.tsx`, `RiskBadge.tsx`, and `ArgusChatPanel.tsx` remain for reference/reuse; `AppWalletProvider.tsx` wraps Phantom/Solflare plus `DemoProvider`; `ui/button.tsx` is a Base UI button primitive.
+- `contexts/DemoContext.tsx` — Demo-mode context with enable/disable helpers and a mock demo public key.
+- `hooks/` — `useKaminoPositions.ts` posts to `/api/kamino/positions` for a connected wallet and stays empty in demo; `useWalletPositions.ts` reads SPL tokens on devnet and is unused by V2; `useRpcStatus.ts` checks the RPC genesis hash for mainnet, wrong network, or RPC failure.
+- `lib/risk.ts`, `lib/systemPrompt.ts` — `risk.ts` holds the single-collateral/USDC-debt model, demo positions, and protection-rule evaluation; `systemPrompt.ts` exports the Gemini `ARGUS_SYSTEM_PROMPT`.
+- `tests/risk.test.cjs` — Node assertions covering the financial model and protection safeguards in `lib/risk.ts`.
+- `preview/` — Screenshot images used by this README (`landing.png`, `overview.png`, `overview-390.png`).
+- `VERIFICATION.md` — Record of build, test, and browser checks, plus capabilities that were not externally verified.
+
 ## The 37-second demonstration
 
 Explore Demo → Simulate market shock. Three correlated collateral prices fall in six stages. SOL HF moves 1.72 → 1.27, crosses WATCH then WARNING, and the default 22%-of-debt repayment rule triggers. The $500 execution cap limits repayment, yielding HF 1.62. The session USDC balance decreases by $500 and the timeline records the simulated action. No signature is invented.
